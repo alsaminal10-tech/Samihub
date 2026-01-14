@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Your Name — Portfolio</title>
+  <meta name="description" content="Personal portfolio website" />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#111a2e;
+      --text:#e9eefc;
+      --muted:#a8b3d6;
+      --line:rgba(255,255,255,.10);
+      --accent:#7c5cff;
+      --accent2:#22c55e;
+      --shadow: 0 14px 40px rgba(0,0,0,.35);
+      --radius:16px;
+      --max:1100px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      background: radial-gradient(1200px 600px at 20% -10%, rgba(124,92,255,.35), transparent 55%),
+                  radial-gradient(900px 500px at 90% 10%, rgba(34,197,94,.25), transparent 50%),
+                  var(--bg);
+      line-height:1.6;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:24px}
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,18,32,.65);
+      border-bottom:1px solid var(--line);
+    }
+    .nav .inner{
+      max-width:var(--max); margin:0 auto; padding:14px 24px;
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+    }
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700}
+    .dot{width:10px;height:10px;border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent2))}
+    .links{display:flex; gap:14px; flex-wrap:wrap; align-items:center}
+    .links a{
+      color:var(--muted);
+      padding:8px 10px;
+      border-radius:10px;
+      border:1px solid transparent;
+    }
+    .links a:hover{color:var(--text); border-color:var(--line); background:rgba(255,255,255,.03)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 14px; border-radius:12px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      cursor:pointer;
+      gap:10px;
+      transition:.2s transform, .2s background;
+    }
+    .btn:hover{transform: translateY(-1px); background:rgba(255,255,255,.06)}
+    .btn.primary{
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--accent), #4f46e5);
+      box-shadow: 0 10px 25px rgba(124,92,255,.25);
+    }
+    .btn.primary:hover{background: linear-gradient(135deg, #8b74ff, #5b57ff)}
+    .grid{display:grid; gap:16px}
+    .hero{
+      padding:54px 0 18px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:24px;
+      align-items:stretch;
+    }
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+    }
+    .card{
+      background: rgba(17,26,46,.82);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .pad{padding:22px}
+    h1{margin:0 0 10px; font-size: clamp(30px, 4vw, 44px); line-height:1.15}
+    .lead{color:var(--muted); margin:0 0 18px; font-size: 1.05rem}
+    .pillrow{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+    .pill{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--muted);
+      padding:7px 10px;
+      border-radius: 999px;
+      font-size:.92rem;
+    }
+    .hero-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:14px}
+    .photo{
+      height:100%;
+      min-height:240px;
+      background:
+        radial-gradient(500px 240px at 20% 30%, rgba(124,92,255,.28), transparent 60%),
+        radial-gradient(440px 220px at 90% 10%, rgba(34,197,94,.22), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0));
+      display:flex; align-items:center; justify-content:center;
+      position:relative;
+    }
+    .avatar{
+      width:112px;height:112px;border-radius:26px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      display:grid; place-items:center;
+      font-weight:800;
+      letter-spacing:.5px;
+      box-shadow: 0 16px 40px rgba(0,0,0,.35);
+    }
+    .subtle{color:var(--muted); font-size:.95rem; margin:10px 0 0; text-align:center}
+    section{padding:18px 0}
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:16px;
+      margin:8px 0 10px;
+    }
+    .section-title h2{margin:0; font-size:1.35rem}
+    .section-title p{margin:0; color:var(--muted)}
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:16px;
+    }
+    @media (max-width:900px){ .cards{grid-template-columns:1fr} }
+    .item{
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      min-height: 190px;
+    }
+    .thumb{
+      height:110px;
+      border-bottom:1px solid var(--line);
+      background: linear-gradient(135deg, rgba(124,92,255,.25), rgba(34,197,94,.16));
+    }
+    .item .pad{padding:14px}
+    .item h3{margin:0 0 6px; font-size:1.05rem}
+    .item p{margin:0; color:var(--muted); font-size:.95rem}
+    .meta{margin-top:12px; display:flex; gap:10px; flex-wrap:wrap}
+    .tag{font-size:.85rem; color:var(--muted); border:1px solid var(--line); padding:5px 8px; border-radius:999px}
+    .row{display:grid; grid-template-columns: 1fr 1fr; gap:16px}
+    @media (max-width:900px){ .row{grid-template-columns:1fr} }
+    .list{margin:0; padding-left:18px; color:var(--muted)}
+    .footer{
+      margin-top:24px;
+      border-top:1px solid var(--line);
+      padding:18px 0 30px;
+      color:var(--muted);
+      display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    }
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      padding:2px 6px;
+      border-radius:8px;
+      color:var(--text);
+      font-size:.9rem;
+    }
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:18px;
+      transform:translateX(-50%);
+      background:rgba(17,26,46,.92);
+      border:1px solid var(--line);
+      box-shadow: var(--shadow);
+      padding:10px 12px;
+      border-radius:14px;
+      color:var(--text);
+      display:none;
+      gap:10px;
+      align-items:center;
+      max-width: min(560px, 92vw);
+    }
+    .toast.show{display:flex}
+    .toast small{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <div class="nav">
+    <div class="inner">
+      <div class="brand">
+        <span class="dot"></span>
+        <span id="brandName">Your Name</span>
+      </div>
+      <div class="links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <button class="btn" id="themeBtn" type="button" title="Toggle theme">
+          🌙 <span class="hideOnSmall">Theme</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="card">
+        <div class="pad">
+          <h1>Hi, I’m <span style="color:var(--accent)">Your Name</span> 👋</h1>
+          <p class="lead">
+            I build clean, fast websites and apps. This is a simple portfolio you can customize in 5 minutes.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn primary" href="#projects">View Projects</a>
+            <button class="btn" type="button" id="copyEmailBtn">Copy Email</button>
+            <a class="btn" href="#" id="downloadCvBtn">Download CV</a>
+          </div>
+
+          <div class="pillrow">
+            <span class="pill">Web Developer</span>
+            <span class="pill">Designer</span>
+            <span class="pill">Student</span>
+            <span class="pill">Bangladesh 🇧🇩</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card photo">
+        <div>
+          <div class="avatar" id="avatar">YN</div>
+          <p class="subtle">
+            Replace this with your photo or logo.<br />
+            <span class="kbd">index.html</span> only — no setup.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-title">
+        <h2>Projects</h2>
+        <p>Some work I’m proud of</p>
+      </div>
+
+      <div class="cards">
+        <a class="item" href="#" target="_blank" rel="noreferrer">
+          <div class="thumb"></div>
+          <div class="pad">
+            <h3>Project One</h3>
+            <p>Short description of what you built and what problem it solves.</p>
+            <div class="meta">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="item" href="#" target="_blank" rel="noreferrer">
+          <div class="thumb"></div>
+          <div class="pad">
+            <h3>Project Two</h3>
+            <p>Example: a small app, landing page, or a tool for students.</p>
+            <div class="meta">
+              <span class="tag">React</span>
+              <span class="tag">API</span>
+              <span class="tag">UI</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="item" href="#" target="_blank" rel="noreferrer">
+          <div class="thumb"></div>
+          <div class="pad">
+            <h3>Project Three</h3>
+            <p>Example: an automation, bot, or a portfolio redesign.</p>
+            <div class="meta">
+              <span class="tag">Python</span>
+              <span class="tag">Flask</span>
+              <span class="tag">SQLite</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- SKILLS + ABOUT -->
+    <section class="row">
+      <div class="card" id="skills">
+        <div class="pad">
+          <div class="section-title">
+            <h2>Skills</h2>
+            <p>Tools I use</p>
+          </div>
+          <div class="pillrow">
+            <span class="pill">HTML</span>
+            <span class="pill">CSS</span>
+            <span class="pill">JavaScript</span>
+            <span class="pill">React</span>
+            <span class="pill">Node</span>
+            <span class="pill">Python</span>
+            <span class="pill">Flask</span>
+            <span class="pill">Git/GitHub</span>
+          </div>
+          <p class="lead" style="margin-top:14px">
+            Swap these with your real skills. Keep only what you’re confident about.
+          </p>
+        </div>
+      </div>
+
+      <div class="card" id="about">
+        <div class="pad">
+          <div class="section-title">
+            <h2>About</h2>
+            <p>A bit about me</p>
+          </div>
+          <p class="lead">
+            Write 3–4 lines here. Example: I’m a student and I love building useful projects.
+            I enjoy clean UI, fast websites, and learning new tech.
+          </p>
+          <ul class="list">
+            <li>Currently learning: <b>____</b></li>
+            <li>Available for: <b>Freelance / Internship</b></li>
+            <li>Goal: <b>Build impactful products</b></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-title">
+        <h2>Contact</h2>
+        <p>Let’s talk</p>
+      </div>
+
+      <div class="card">
+        <div class="pad">
+          <p class="lead" style="margin-top:0">
+            Email: <a id="emailLink" href="mailto:yourname@email.com" style="color:var(--accent)">yourname@email.com</a><br />
+            GitHub: <a href="#" target="_blank" rel="noreferrer" style="color:var(--accent)">github.com/yourusername</a><br />
+            Facebook: <a href="#" target="_blank" rel="noreferrer" style="color:var(--accent)">facebook.com/yourprofile</a>
+          </p>
+
+          <form id="contactForm" class="grid" style="grid-template-columns: 1fr 1fr;">
+            <input required name="name" placeholder="Your name" class="btn" style="text-align:left; width:100%; padding:12px 14px;" />
+            <input required name="subject" placeholder="Subject" class="btn" style="text-align:left; width:100%; padding:12px 14px;" />
+            <textarea required name="message" placeholder="Message" class="btn" style="grid-column:1/-1; text-align:left; width:100%; padding:12px 14px; min-height:120px; resize:vertical;"></textarea>
+            <button class="btn primary" style="grid-column:1/-1" type="submit">Send (opens email)</button>
+          </form>
+          <p class="subtle" style="text-align:left; margin-top:12px">
+            This form opens your email app (no backend needed).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      <div>© <span id="year"></span> <span id="footName">Your Name</span>. All rights reserved.</div>
+      <div>Made with <span style="color:var(--accent)">♥</span> — <span class="kbd">Ctrl</span> + <span class="kbd">F</span> to edit quickly</div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast">
+    ✅ <div>
+      <div id="toastTitle">Done!</div>
+      <small id="toastMsg">Copied to clipboard.</small>
+    </div>
+  </div>
+
+  <script>
+    // ====== QUICK EDIT SETTINGS ======
+    const PROFILE = {
+      name: "Your Name",
+      email: "yourname@email.com",
+      cvLink: "#", // put your CV file link (e.g., ./cv.pdf)
+      avatarText: "YN", // initials
+    };
+
+    // Apply profile
+    document.getElementById("brandName").textContent = PROFILE.name;
+    document.getElementById("footName").textContent = PROFILE.name;
+    document.getElementById("avatar").textContent = PROFILE.avatarText;
+    const emailLink = document.getElementById("emailLink");
+    emailLink.textContent = PROFILE.email;
+    emailLink.href = `mailto:${PROFILE.email}`;
+    document.getElementById("downloadCvBtn").href = PROFILE.cvLink;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Toast helper
+    const toast = document.getElementById("toast");
+    const toastTitle = document.getElementById("toastTitle");
+    const toastMsg = document.getElementById("toastMsg");
+    let toastTimer;
+    function showToast(title, msg){
+      toastTitle.textContent = title;
+      toastMsg.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(()=>toast.classList.remove("show"), 2200);
+    }
+
+    // Copy email
+    document.getElementById("copyEmailBtn").addEventListener("click", async () => {
+      try{
+        await navigator.clipboard.writeText(PROFILE.email);
+        showToast("Copied!", PROFILE.email);
+      }catch(e){
+        showToast("Copy failed", "Please copy manually.");
+      }
+    });
+
+    // Contact form: opens mail client
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const name = encodeURIComponent(data.get("name"));
+      const subject = encodeURIComponent(data.get("subject"));
+      const message = encodeURIComponent(data.get("message"));
+      const body = encodeURIComponent(`Hi ${PROFILE.name},\n\n${decodeURIComponent(message)}\n\nFrom,\n${decodeURIComponent(name)}`);
+      window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+      showToast("Opening email…", "Send it from your mail app.");
+    });
+
+    // Theme toggle (simple)
+    let dark = true;
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      dark = !dark;
+      if(!dark){
+        document.documentElement.style.setProperty("--bg", "#f7f8ff");
+        document.documentElement.style.setProperty("--card", "#ffffff");
+        document.documentElement.style.setProperty("--text", "#0b1220");
+        document.documentElement.style.setProperty("--muted", "#42506a");
+        document.documentElement.style.setProperty("--line", "rgba(11,18,32,.12)");
+        showToast("Theme", "Light mode");
+      } else {
+        document.documentElement.style.setProperty("--bg", "#0b1220");
+        document.documentElement.style.setProperty("--card", "#111a2e");
+        document.documentElement.style.setProperty("--text", "#e9eefc");
+        document.documentElement.style.setProperty("--muted", "#a8b3d6");
+        document.documentElement.style.setProperty("--line", "rgba(255,255,255,.10)");
+        showToast("Theme", "Dark mode");
+      }
+    });
+  </script>
+</body>
+</html>
